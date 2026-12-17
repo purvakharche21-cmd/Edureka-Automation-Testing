@@ -1,0 +1,116 @@
+
+{
+  "project": "Edureka AWS eBook Module",
+  "feature": "eBook Form Validation",
+  "testCases": [
+    {
+      "testCaseId": "TC_01",
+      "scenarioId": "TS_RES_01",
+      "testType": "Static",
+      "testCaseTitle": "Verify eBook Header, Metadata and Form Visibility",
+      "preconditions": "User is on the Edureka AWS eBook page",
+      "testSteps": [
+        "Open the Edureka AWS eBook page",
+        "Verify eBook heading",
+        "Verify author name",
+        "Verify all eBook form fields",
+        "Verify Download Ebook link"
+      ],
+      "testData": {
+        "page": "Edureka AWS eBook"
+      },
+      "expectedResult": "eBook heading, author name, all form fields and Download Ebook link should be visible",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC_02",
+      "scenarioId": "TS_RES_02",
+      "testType": "Positive",
+      "testCaseTitle": "Verify eBook Form with Valid Details",
+      "preconditions": "User is on the Edureka AWS eBook page",
+      "testSteps": [
+        "Enter valid name",
+        "Enter valid email",
+        "Enter valid phone number",
+        "Verify name field",
+        "Verify email field",
+        "Verify phone field"
+      ],
+      "testData": {
+        "name": "Sneha Patil",
+        "email": "sneha.patil@example.com",
+        "phone": "9822011223"
+      },
+      "expectedResult": "All form fields should contain the entered values",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC_03",
+      "scenarioId": "TS_RES_03",
+      "testType": "Positive",
+      "testCaseTitle": "Verify eBook Form with Multi-Word Name",
+      "preconditions": "User is on the Edureka AWS eBook page",
+      "testSteps": [
+        "Enter multi-word name",
+        "Enter valid email",
+        "Enter valid phone number",
+        "Verify name field",
+        "Verify email field",
+        "Verify phone field"
+      ],
+      "testData": {
+        "name": "Vikram Rajendra Joshi",
+        "email": "vikram.j@example.com",
+        "phone": "9765432109"
+      },
+      "expectedResult": "All form fields should contain the entered values",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC_04",
+      "scenarioId": "TS_RES_04",
+      "testType": "DataDriven",
+      "testCaseTitle": "Verify eBook Form with Different Phone Numbers",
+      "preconditions": "User is on the Edureka AWS eBook page",
+      "testSteps": [
+        "Enter name",
+        "Enter email",
+        "Enter different phone numbers",
+        "Verify phone field for each test data"
+      ],
+      "testData": {
+        "name": "Test User",
+        "email": "testuser@example.com",
+        "phoneNumbers": [
+          "9822011223",
+          "9765432109",
+          "9876543210"
+        ]
+      },
+      "expectedResult": "Phone field should contain each supplied phone number",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC_05",
+      "scenarioId": "TS_RES_05",
+      "testType": "Negative",
+      "testCaseTitle": "Verify Invalid Email Validation",
+      "preconditions": "User is on the Edureka AWS eBook page",
+      "testSteps": [
+        "Enter name",
+        "Enter invalid email",
+        "Enter phone number",
+        "Verify name field",
+        "Verify phone field",
+        "Verify email is invalid"
+      ],
+      "testData": {
+        "name": "Test User",
+        "email": "testusergmail.com",
+        "phone": "9876543210"
+      },
+      "expectedResult": "Email should be considered invalid",
+      "status": "Pass"
+    }
+  ]
+}

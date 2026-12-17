@@ -1,0 +1,57 @@
+[
+  {
+    "TestCaseID": "TC01",
+    "Scenario": "Valid application",
+    "Name": "TestUser",
+    "Email": "qa.user@example.com",
+    "Mobile": "2025550100",
+    "Qualification": "Bachelor's",
+    "Experience": "0-1 Years",
+    "ExpectedResult": "Success message",
+    "TestType": "Positive"
+  },
+  {
+    "TestCaseID": "TC02",
+    "Scenario": "Invalid name",
+    "Name": "TestUser@123",
+    "Email": "qa.user@example.com",
+    "Mobile": "2025550100",
+    "Qualification": "High School",
+    "Experience": "2-3 Years",
+    "ExpectedResult": "Please enter a valid name",
+    "TestType": "Negative"
+  },
+  {
+    "TestCaseID": "TC03",
+    "Scenario": "Invalid email",
+    "Name": "TestUser",
+    "Email": "invalid_email",
+    "Mobile": "2025550100",
+    "Qualification": "Master's",
+    "Experience": "4-6 Years",
+    "ExpectedResult": "Browser email validation",
+    "TestType": "Negative"
+  },
+  {
+    "TestCaseID": "TC04",
+    "Scenario": "Invalid mobile",
+    "Name": "TestUser",
+    "Email": "qa.user@example.com",
+    "Mobile": "abc",
+    "Qualification": "Bachelor's",
+    "Experience": "0-1 Years",
+    "ExpectedResult": "Only numeric values are allowed.",
+    "TestType": "Negative"
+  },
+  {
+    "TestCaseID": "TC05",
+    "Scenario": "Missing qualification",
+    "Name": "TestUser",
+    "Email": "qa.user@example.com",
+    "Mobile": "2025550100",
+    "Qualification": "Empty",
+    "Experience": "0-1 Years",
+    "ExpectedResult": "Please select highest education",
+    "TestType": "Negative"
+  }
+]

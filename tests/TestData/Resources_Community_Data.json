@@ -1,0 +1,41 @@
+{
+  "project": "Edureka Resources Module - S4",
+  "feature": "Edureka Community Q&A and Search Module",
+  "communityUrl": "https://www.edureka.co/community/",
+  "positiveSearchKeyword": "Terraform",
+  "negativeSearchKeyword": "xyznonexistentquery99999",
+  "parameterizedSearchKeywords": [
+    "Terraform",
+    "Selenium",
+    "Java",
+    "AWS",
+    "Jenkins"
+  ],
+  "communityCategories": [
+    {
+      "categoryName": "DevOps & Agile",
+      "expectedUrl": "https://www.edureka.co/community/devops-and-agile",
+      "expectedHeadingKeyword": "DevOps & Agile"
+    },
+    {
+      "categoryName": "Data Science",
+      "expectedUrl": "https://www.edureka.co/community/category-data-science",
+      "expectedHeadingKeyword": "Data Science"
+    },
+    {
+      "categoryName": "Cloud Computing",
+      "expectedUrl": "https://www.edureka.co/community/cloud-computing",
+      "expectedHeadingKeyword": "Cloud Computing"
+    },
+    {
+      "categoryName": "Generative AI",
+      "expectedUrl": "https://www.edureka.co/community/generative-ai",
+      "expectedHeadingKeyword": "Generative AI"
+    },
+    {
+      "categoryName": "Power BI",
+      "expectedUrl": "https://www.edureka.co/community/power-bi",
+      "expectedHeadingKeyword": "Power BI"
+    }
+  ]
+}

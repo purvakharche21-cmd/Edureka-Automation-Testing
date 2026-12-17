@@ -1,0 +1,44 @@
+{
+  "project": "Edureka Resources Module - S3",
+  "feature": "Resource Category Verification",
+  "resourcesUrl": "https://www.edureka.co/blog/",
+  "invalidCategoryUrl": "https://www.edureka.co/blog/category/invalid-resource-category-404/",
+  "parameterizedCategories": [
+    "DevOps",
+    "Data Science",
+    "Cloud Computing",
+    "AI",
+    "Programming"
+  ],
+  "staticDescriptionCategories": [
+    "DevOps",
+    "Cloud Computing"
+  ],
+  "categoryLinks": [
+    {
+      "categoryName": "DevOps",
+      "categoryUrl": "https://www.edureka.co/blog/category/devops/",
+      "expectedHeadingKeyword": "DevOps"
+    },
+    {
+      "categoryName": "Data Science",
+      "categoryUrl": "https://www.edureka.co/blog/category/data-science/",
+      "expectedHeadingKeyword": "Data Science"
+    },
+    {
+      "categoryName": "Cloud Computing",
+      "categoryUrl": "https://www.edureka.co/blog/category/cloud-computing/",
+      "expectedHeadingKeyword": "Cloud Computing"
+    },
+    {
+      "categoryName": "Artificial Intelligence",
+      "categoryUrl": "https://www.edureka.co/blog/category/artificial-intelligence/",
+      "expectedHeadingKeyword": "Artificial Intelligence"
+    },
+    {
+      "categoryName": "Programming & Frameworks",
+      "categoryUrl": "https://www.edureka.co/blog/category/programming-and-frameworks/",
+      "expectedHeadingKeyword": "Programming & Frameworks"
+    }
+  ]
+}

@@ -102,6 +102,8 @@ function buildCucumberArgs(options) {
   const args = [];
   if (options.profile) {
     args.push('--profile', options.profile);
+  } else if (!options.feature) {
+    args.push('--profile', 'homepage');
   }
   if (options.tags) {
     args.push('--tags', options.tags);
@@ -114,9 +116,7 @@ function buildCucumberArgs(options) {
 }
 
 function ensureBrowserDirs(projectRoot, browser) {
-  for (const folder of ['reports', 'screenshots', 'videos']) {
-    fs.mkdirSync(path.join(projectRoot, folder, browser), { recursive: true });
-  }
+  fs.mkdirSync(path.join(projectRoot, 'reports', 'cucumber-report', browser), { recursive: true });
 }
 
 function runBrowser(browser, cucumberCli, cucumberArgs, projectRoot) {

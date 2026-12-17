@@ -1,9 +1,9 @@
 // Standalone Playwright POM script covering the same 5 test cases from TS_23
 const { test, expect } = require('@playwright/test');
-const HomeActions = require('../pageaction/HomeActions');
-const AllCoursesActions = require('../pageaction/AllCoursesActions');
-const NavigationTargetActions = require('../pageaction/NavigationTargetActions');
-const testData = require('./testData');
+const HomeActions = require('../PageAction/HomePage/HomeActions');
+const AllCoursesActions = require('../PageAction/HomePage/AllCoursesActions');
+const NavigationTargetActions = require('../PageAction/HomePage/NavigationTargetActions');
+const testData = require('../TestData/homeNavigationTestData');
 
 test.describe('TS_23: Verify header navigation menus work correctly', () => {
   test('TC_221 Static - All Courses option is visible in header', async ({ page }) => {

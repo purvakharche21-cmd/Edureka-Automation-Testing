@@ -1,8 +1,39 @@
+# Dependencies
 node_modules/
-reports/
+
+# Environment variables (NEVER commit credentials)
+.env
+.env.local
+
+# Auth & temp evidence
+.auth/
+.evidence-temp/
+
+# Test outputs, reports & media
+reports/*.html
+reports/*.md
+reports/*.json
+reports/cucumber-report/
+reports/screenshots/
+reports/videos/
+reports/*
+!reports/.gitkeep
 screenshots/
+recordings/
 videos/
-allure-results/
+VideoRecording_Screenshot/
 test-results/
 playwright-report/
-.env
+blob-report/
+playwright/.cache/
+playwright/.auth/
+user-data/
+
+# Logs & OS/IDE artifacts
+logs/
+debug.log
+*.log
+npm-debug.log*
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+{
+  "cucumberautocomplete.steps": [
+    "BDD/StepDefinitions/**/*.js"
+  ],
+  "cucumberautocomplete.syncfeatures": "BDD/features/**/*.feature",
+  "cucumberautocomplete.strictGherkinCompletion": true
+}

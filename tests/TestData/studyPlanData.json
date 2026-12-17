@@ -1,0 +1,44 @@
+{
+  "validSchedules": [
+    {
+      "name": "Morning Schedule",
+      "days": [
+        {
+          "day": "Sunday",
+          "from": "08:00 AM",
+          "to": "10:00 AM"
+        }
+      ]
+    },
+    {
+      "name": "Weekday Schedule",
+      "days": [
+        {
+          "day": "Monday",
+          "from": "07:00 AM",
+          "to": "09:00 AM"
+        },
+        {
+          "day": "Wednesday",
+          "from": "08:00 PM",
+          "to": "10:00 PM"
+        }
+      ]
+    },
+    {
+      "name": "Weekend Schedule",
+      "days": [
+        {
+          "day": "Saturday",
+          "from": "09:00 AM",
+          "to": "11:00 AM"
+        },
+        {
+          "day": "Sunday",
+          "from": "04:00 PM",
+          "to": "06:00 PM"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const FooterActions = require('../pageaction/FooterActions');
+const FooterActions = require('../PageAction/HomePage/FooterActions');
 
 const cases = [
   {

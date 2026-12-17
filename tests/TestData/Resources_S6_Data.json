@@ -1,0 +1,55 @@
+{
+  "project": "Edureka Resources Module - S6",
+  "feature": "TS_15 Verify resource links redirect users to the correct pages",
+  "resourcesUrl": "https://www.edureka.co/blog/",
+  "invalidResourceUrl": "https://www.edureka.co/resources/invalid-test-000",
+  "parameterizedResourceLinks": [
+    {
+      "linkLabel": "Webinars",
+      "expectedUrlPart": "/webinars",
+      "expectedTitleKeyword": "Webinars"
+    },
+    {
+      "linkLabel": "Ebook",
+      "expectedUrlPart": "/blog/ebook",
+      "expectedTitleKeyword": "Ebook"
+    },
+    {
+      "linkLabel": "Community",
+      "expectedUrlPart": "/community",
+      "expectedTitleKeyword": "Community"
+    }
+  ],
+  "resourceDestinations": [
+    {
+      "resourceName": "Interview Questions",
+      "resourceUrl": "https://www.edureka.co/blog/interview-questions/",
+      "expectedTitleKeyword": "Interview Questions",
+      "allowedDomain": "edureka.co"
+    },
+    {
+      "resourceName": "Videos",
+      "resourceUrl": "https://www.edureka.co/blog/videos/",
+      "expectedTitleKeyword": "Videos",
+      "allowedDomain": "edureka.co"
+    },
+    {
+      "resourceName": "Webinars",
+      "resourceUrl": "https://www.edureka.co/webinars",
+      "expectedTitleKeyword": "Webinars",
+      "allowedDomain": "edureka.co"
+    },
+    {
+      "resourceName": "Ebook",
+      "resourceUrl": "https://www.edureka.co/blog/ebook/",
+      "expectedTitleKeyword": "Ebook",
+      "allowedDomain": "edureka.co"
+    },
+    {
+      "resourceName": "Community",
+      "resourceUrl": "https://www.edureka.co/community/",
+      "expectedTitleKeyword": "Community",
+      "allowedDomain": "edureka.co"
+    }
+  ]
+}

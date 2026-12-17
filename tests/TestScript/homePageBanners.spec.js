@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const HomePageBannerActions = require('../pageaction/HomePageBannerActions');
+const HomePageBannerActions = require('../PageAction/HomePage/HomePageBannerActions');
 
 test.describe('Homepage banners', () => {
   test('promotional banner, image, and text are visible', async ({ page }) => {

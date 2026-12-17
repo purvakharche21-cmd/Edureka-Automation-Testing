@@ -1,0 +1,18 @@
+[
+  {
+    "jobType": "Software Testing",
+    "employmentType": "Permanent",
+    "city": "Pune",
+    "ctc": "3-5 LPA",
+    "relocate": "Yes",
+    "preferredCity": "Bengaluru"
+  },
+  {
+    "jobType": "Cloud Computing",
+    "employmentType": "Both",
+    "city": "Mumbai",
+    "ctc": "10-15 LPA",
+    "relocate": "No",
+    "preferredCity": ""
+  }
+]

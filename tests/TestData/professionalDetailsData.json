@@ -1,0 +1,16 @@
+[
+  {
+    "company": "Edureka",
+    "jobLevel": "Entry Level",
+    "industry": "IT-Software / Software Services",
+    "skills": "Playwright, JavaScript",
+    "linkedinUrl": "https://www.linkedin.com/in/purva-kharche"
+  },
+  {
+    "company": "Tech Solutions",
+    "jobLevel": "Not Applicable - Fresher",
+    "industry": "Internet",
+    "skills": "Manual Testing, SQL",
+    "linkedinUrl": "https://linkedin.com/in/qa-automation-tester"
+  }
+]

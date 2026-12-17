@@ -8,32 +8,22 @@
       "program": "${workspaceFolder}/node_modules/@cucumber/cucumber/bin/cucumber-js",
       "cwd": "${workspaceFolder}",
       "args": [
-        "--require",
-        "${workspaceFolder}/utils/world.js",
-        "--require",
-        "${workspaceFolder}/BDD/Hooks/**/*.js",
-        "--require",
-        "${workspaceFolder}/BDD/StepDefinitions/**/*.js",
+        "-p",
+        "homepage",
         "--tags",
-        "@TC_231",
-        "${workspaceFolder}/BDD/features/HomePageNavigation.feature"
+        "@TC_231"
       ],
       "console": "internalConsole"
     },
     {
       "type": "node",
       "request": "launch",
-      "name": "Run All Cucumber Tests",
+      "name": "Run HomePage Cucumber Suite",
       "program": "${workspaceFolder}/node_modules/@cucumber/cucumber/bin/cucumber-js",
       "cwd": "${workspaceFolder}",
       "args": [
-        "--require",
-        "${workspaceFolder}/utils/world.js",
-        "--require",
-        "${workspaceFolder}/BDD/Hooks/**/*.js",
-        "--require",
-        "${workspaceFolder}/BDD/StepDefinitions/**/*.js",
-        "${workspaceFolder}/BDD/features/**/*.feature"
+        "-p",
+        "homepage"
       ],
       "console": "internalConsole"
     }

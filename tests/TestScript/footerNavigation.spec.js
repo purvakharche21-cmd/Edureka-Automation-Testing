@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
-const FooterActions = require('../pageaction/FooterActions');
-const NavigationTargetActions = require('../pageaction/NavigationTargetActions');
+const FooterActions = require('../PageAction/HomePage/FooterActions');
+const NavigationTargetActions = require('../PageAction/HomePage/NavigationTargetActions');
 
 test.describe('Footer navigation', () => {
   test('footer and company details are visible', async ({ page }) => {

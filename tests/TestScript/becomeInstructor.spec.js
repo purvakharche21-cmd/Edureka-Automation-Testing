@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
-const FooterActions = require('../pageaction/FooterActions');
-const instructorData = require('../../data/instructorFormData.json');
+const FooterActions = require('../PageAction/HomePage/FooterActions');
+const instructorData = require('../TestData/instructorFormData.json');
 
 test('Become an Instructor form validates JSON test data', async ({ page }) => {
   const footer = new FooterActions(page);

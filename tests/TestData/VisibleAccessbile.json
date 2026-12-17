@@ -1,0 +1,119 @@
+{
+  "project": "Edureka Resources Module",
+  "feature": "Resources Navigation and Accessibility",
+  "testCases": [
+    {
+      "testCaseId": "TC_01",
+      "scenarioId": "TS_VA_01",
+      "testType": "Positive",
+      "testCaseTitle": "Verify clicking Resources opens the correct section",
+      "preconditions": "User is on the Edureka homepage",
+      "testSteps": [
+        "Open the Edureka homepage",
+        "Click Resources from the header menu and select Blog",
+        "Verify the Resources page opens",
+        "Verify the Resources page URL is correct"
+      ],
+      "testData": {
+        "homeUrl": "https://www.edureka.co/",
+        "menuItem": "Resources",
+        "subMenuItem": "Blog",
+        "expectedUrlPattern": "https://www.edureka.co/blog"
+      },
+      "expectedResult": "Resources Blog page should open with the expected Edureka blog URL",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC_02",
+      "scenarioId": "TS_VA_02",
+      "testType": "Parameterized",
+      "testCaseTitle": "Verify Resources navigation on different layouts",
+      "preconditions": "User is on the Edureka homepage",
+      "testSteps": [
+        "Open the Edureka homepage",
+        "Set viewport layout (desktop or mobile)",
+        "Open Resources menu and click Blog link",
+        "Verify the Resources page opens",
+        "Verify the Resources option is accessible"
+      ],
+      "testData": {
+        "layouts": [
+          {
+            "layout": "desktop",
+            "viewport": "1366x768"
+          },
+          {
+            "layout": "mobile",
+            "viewport": "390x844"
+          }
+        ]
+      },
+      "expectedResult": "Resources option should be accessible and navigate to the blog page on both desktop and mobile layouts",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC_03",
+      "scenarioId": "TS_VA_03",
+      "testType": "Negative",
+      "testCaseTitle": "Verify Resources link does not redirect to an incorrect URL",
+      "preconditions": "User is on the Edureka homepage",
+      "testSteps": [
+        "Open the Edureka homepage",
+        "Click Resources from the header menu and select Blog",
+        "Verify the user remains on the official Edureka domain"
+      ],
+      "testData": {
+        "allowedHostnames": [
+          "www.edureka.co",
+          "edureka.co"
+        ],
+        "protocol": "https:"
+      },
+      "expectedResult": "User should remain on the official HTTPS Edureka domain",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC_04",
+      "scenarioId": "TS_VA_04",
+      "testType": "Static",
+      "testCaseTitle": "Verify Resources page heading is displayed correctly",
+      "preconditions": "User is on the Edureka homepage",
+      "testSteps": [
+        "Open the Edureka homepage",
+        "Click Resources from the header menu and select Blog",
+        "Verify the Resources page heading is visible",
+        "Verify the Resources page heading contains learning or Blog"
+      ],
+      "testData": {
+        "actualHeading": "What are you interested in learning?",
+        "expectedKeywords": [
+          "learning",
+          "Blog"
+        ]
+      },
+      "expectedResult": "Resources page heading should be visible and contain learning or Blog",
+      "status": "Pass"
+    },
+    {
+      "testCaseId": "TC_05",
+      "scenarioId": "TS_VA_05",
+      "testType": "DataDriven",
+      "testCaseTitle": "Verify error handling when Resources page cannot load",
+      "preconditions": "User is on the Edureka homepage",
+      "testSteps": [
+        "Open the Edureka homepage",
+        "Simulate network failure condition for Resources Blog URL",
+        "Click Blog under Resources menu",
+        "Verify the Resources navigation request fails with the simulated condition"
+      ],
+      "testData": {
+        "conditions": [
+          "offline",
+          "server 503"
+        ]
+      },
+      "expectedResult": "Navigation request should fail with the corresponding offline error or HTTP 503 status",
+      "status": "Pass"
+    }
+  ]
+}

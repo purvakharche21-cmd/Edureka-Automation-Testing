@@ -1,0 +1,11 @@
+{
+  "couponTests": [
+    {
+      "testCaseID": "TC_COUPON_001",
+      "scenario": "Verify invalid or expired coupon code",
+      "couponCode": "34567hnbj",
+      "expectedMessage": "The coupon code is Invalid or has Expired!",
+      "testType": "Negative"
+    }
+  ]
+}

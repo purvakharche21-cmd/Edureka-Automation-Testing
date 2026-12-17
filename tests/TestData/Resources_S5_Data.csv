@@ -1,0 +1,5 @@
+tutorialKeyword,expectedSlug,expectedTitleKeyword
+DevOps Tutorial,/blog/devops-tutorial,DevOps
+Angular Tutorial,/blog/angular-tutorial/,Angular
+Hadoop Tutorial,/blog/hadoop-tutorial/,Hadoop
+Spark Tutorial,/blog/spark-tutorial/,Spark
