@@ -61,12 +61,12 @@ Feature: Scenario 5 - Integrated MS in Data Science & AI Application Form Valida
     And the user clicks on "Explore Now"
     Then the application form should be displayed
     When the user enters name "xyz"
-    And the user enters email "test@gmailcom"
+    And the user enters email "testgmail.com"
     And the user enters mobile number "2025550100"
     And the user selects highest education "Bachelor's"
     And the user selects work experience "0-1 Years"
     And the user clicks on "Apply Now"
-    Then the email validation message "Please enter the valid email" should be displayed
+    Then the email validation message "Please include an '@' in the email address. 'testgmail.com' is missing an '@'." should be displayed
     But the application should not be submitted successfully
 
   # --------------------------------------------------

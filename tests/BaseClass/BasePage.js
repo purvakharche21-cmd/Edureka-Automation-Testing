@@ -22,7 +22,7 @@ class BasePage {
     const maxAttempts = 3;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      const response = await this.page.goto(url, { waitUntil: 'load' });
+      const response = await this.page.goto(url, { waitUntil: 'domcontentloaded' });
       const status = response ? response.status() : 200;
       const pageText = await this.page.locator('body').innerText().catch(() => '');
       const isCloudFrontBlock =

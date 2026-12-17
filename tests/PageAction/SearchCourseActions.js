@@ -293,13 +293,12 @@ class SearchCourseActions extends BasePage {
 
     this.page.on('response', responseListener);
     try {
-      const searchOverlay = this.page
-        .locator('div[role="dialog"].modal.show:has([class*="searchelasticoverlay_modalsearch_body"])')
-        .first();
-      if (await searchOverlay.isVisible().catch(() => false)) {
-        await this.page.keyboard.press('Escape').catch(() => {});
-        await searchOverlay.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
-      }
+      const queryVal = await this.searchPage.dropQueryForm.locator('#duqFormTextarea').inputValue().catch(() => '');
+      const mobileVal = await this.searchPage.dropQueryForm.locator('#duqFormPhoneNumber').inputValue().catch(() => '');
+      const emailVal = await this.searchPage.dropQueryForm.locator('#duqFormEmail-noSearchDUQ').inputValue().catch(() => '');
+      Logger.info(
+        `Pre-submit Drop-Query values -> query: "${queryVal}", mobile: "${mobileVal}", email: "${emailVal}"`
+      );
 
       await this.clickFirstVisible(
         this.searchPage.sendToCounsellorBtnCandidates,
@@ -383,24 +382,34 @@ class SearchCourseActions extends BasePage {
   }
 
   async verifyMobileValidationMessage(expectedMessage) {
-    const { allMessages } = await this.waitForValidationMessages(1200);
+    const mobileField = await this.findFirstVisible(
+      this.searchPage.mobileInputCandidates,
+      'Mobile Number Field'
+    );
+    const nativeMsg = await mobileField.evaluate((el) => (el.validationMessage || '').trim()).catch(() => '');
+    const { allMessages } = await this.waitForValidationMessages(1500);
+    const mobileDomMsg = allMessages.find((msg) => /mobile|phone|number|numeric|digit/i.test(msg)) || allMessages[0] || '';
+    const actualMobileMsg = nativeMsg || mobileDomMsg;
+
+    const queryVal = await this.searchPage.dropQueryForm.locator('#duqFormTextarea').inputValue().catch(() => '');
+    const mobileVal = await mobileField.inputValue().catch(() => '');
+    const emailVal = await this.searchPage.dropQueryForm.locator('#duqFormEmail-noSearchDUQ').inputValue().catch(() => '');
+
     assert.ok(
-      allMessages.length > 0,
-      `Expected mobile validation message "${expectedMessage}" to be displayed after entering mobile "${this.lastMobileInputAttempt}" (retained value: "${this.lastMobileActualValue}"), but no validation message appeared before form submission.`
+      actualMobileMsg.length > 0,
+      `Expected mobile validation message "${expectedMessage}", but none appeared. Fields -> query: "${queryVal}", mobile: "${mobileVal}", email: "${emailVal}".`
     );
 
-    const matched = allMessages.some((msg) =>
-      normalizeQuotesAndSpace(msg)
-        .toLowerCase()
-        .includes(normalizeQuotesAndSpace(expectedMessage).toLowerCase())
-    );
+    const matched = normalizeQuotesAndSpace(actualMobileMsg)
+      .toLowerCase()
+      .includes(normalizeQuotesAndSpace(expectedMessage).toLowerCase());
     assert.ok(
       matched,
-      `Mobile validation message mismatch. Expected "${expectedMessage}", but observed ${JSON.stringify(allMessages)}.`
+      `Mobile validation message mismatch. Expected "${expectedMessage}", but observed "${actualMobileMsg}" (allMessages=${JSON.stringify(allMessages)}). Fields -> query: "${queryVal}", mobile: "${mobileVal}", email: "${emailVal}".`
     );
 
-    Logger.info(`Verified mobile validation message: "${expectedMessage}"`);
-    return allMessages[0];
+    Logger.info(`Verified mobile validation message: "${actualMobileMsg}"`);
+    return actualMobileMsg;
   }
 
   async verifyQueryValidationMessage(expectedMessage) {

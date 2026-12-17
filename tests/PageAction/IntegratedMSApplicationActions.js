@@ -193,10 +193,22 @@ class IntegratedMSApplicationActions extends BasePage {
       'Email input',
       10000
     );
-    const nativeMsg = await emailInput.evaluate((el) => el.validationMessage || '');
-    if (nativeMsg && nativeMsg.trim().length > 0) {
-      Logger.info(`Captured browser-native email validation message: "${nativeMsg}"`);
-      return nativeMsg.trim();
+    const validityInfo = await emailInput.evaluate((el) => ({
+      value: el.value || '',
+      type: el.type || '',
+      valid: el.validity ? el.validity.valid : null,
+      typeMismatch: el.validity ? el.validity.typeMismatch : null,
+      validationMessage: el.validationMessage || ''
+    }));
+    Logger.info(
+      `Email input state -> value: "${validityInfo.value}", type: "${validityInfo.type}", ` +
+      `valid: ${validityInfo.valid}, typeMismatch: ${validityInfo.typeMismatch}, ` +
+      `nativeValidationMessage: "${validityInfo.validationMessage}"`
+    );
+
+    if (validityInfo.validationMessage && validityInfo.validationMessage.trim().length > 0) {
+      Logger.info(`Captured browser-native email validation message: "${validityInfo.validationMessage}"`);
+      return validityInfo.validationMessage.trim();
     }
 
     const domErrorEl = await this.findFirstVisible(
