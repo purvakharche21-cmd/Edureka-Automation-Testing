@@ -95,9 +95,11 @@ const homePageCommon = {
   require: [
     'utils/homePageWorld.js',
     'BDD/Hooks/hooks.js',
+    'BDD/StepDefinitions/HomePage/BecomeInstructor.steps.js',
     'BDD/StepDefinitions/HomePage/FooterNavigation.steps.js',
     'BDD/StepDefinitions/HomePage/HomePageBanners.steps.js',
     'BDD/StepDefinitions/HomePage/HomePageNavigation.steps.js',
+    'BDD/StepDefinitions/HomePage/HireFromEdureka.steps.js',
   ],
   formatOptions: {
     snippetInterface: 'async-await',
