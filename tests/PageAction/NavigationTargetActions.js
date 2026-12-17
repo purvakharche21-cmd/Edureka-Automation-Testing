@@ -1,5 +1,5 @@
 // Page Actions for verifying destination pages after header navigation
-const NavigationTargetPage = require('../PageObject/NavigationTargetPage');
+const NavigationTargetPage = require('../pageobject/NavigationTargetPage');
 
 class NavigationTargetActions {
   constructor(page) {

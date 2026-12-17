@@ -2,12 +2,15 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
-  testDir: './tests/TestScript',
+  testDir: './tests/testscript',
   timeout: 60000,
   expect: {
     timeout: 10000
   },
-  reporter: [['html', { outputFolder: 'reports/playwright-report', open: 'never' }]],
+  reporter: [
+    ['html', { outputFolder: 'reports/playwright-report', open: 'never' }],
+    ['./BDD/utils/playwrightExtentReporter.js']
+  ],
   use: {
     baseURL: 'https://www.edureka.co',
     headless: false,

@@ -1,6 +1,6 @@
 // Page Actions for Home Page interactions
-const HomePage = require('../PageObject/HomePage');
-const { navigateAndVerifyHomepage } = require('../BaseClass/pageAvailability');
+const HomePage = require('../pageobject/HomePage');
+const { navigateAndVerifyHomepage } = require('../commonmethods/pageAvailability');
 
 class HomeActions {
   constructor(page) {

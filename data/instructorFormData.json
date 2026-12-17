@@ -1,0 +1,64 @@
+{
+  "instructorForm": [
+    {
+      "testCase": "Valid instructor details",
+      "firstName": "Rahul",
+      "lastName": "Sharma",
+      "email": "rahul@gmail.com",
+      "phone": "9876543210",
+      "courseName": "Playwright Automation",
+      "aboutCourse": "End-to-end web testing with Playwright and JavaScript.",
+      "aboutYou": "Senior QA Automation Engineer with 6 years of experience.",
+      "expectedResult": "success",
+      "type": "positive"
+    },
+    {
+      "testCase": "Another valid instructor",
+      "firstName": "Priya",
+      "lastName": "Patil",
+      "email": "priya@gmail.com",
+      "phone": "8765432109",
+      "courseName": "Full Stack Web Development",
+      "aboutCourse": "Modern JavaScript, Node.js, and React fundamentals.",
+      "aboutYou": "Lead Technical Trainer and Software Architect.",
+      "expectedResult": "success",
+      "type": "positive"
+    },
+    {
+      "testCase": "Invalid email address",
+      "firstName": "Amit",
+      "lastName": "Kumar",
+      "email": "amit.gmail.com",
+      "phone": "9876543210",
+      "courseName": "Data Science with Python",
+      "aboutCourse": "Machine learning and data analysis basics.",
+      "aboutYou": "Data Scientist and corporate trainer.",
+      "expectedResult": "email validation error",
+      "type": "negative"
+    },
+    {
+      "testCase": "Invalid phone number",
+      "firstName": "Sneha",
+      "lastName": "Shah",
+      "email": "sneha@gmail.com",
+      "phone": "12345",
+      "courseName": "Cloud Computing AWS",
+      "aboutCourse": "AWS architecture and DevOps pipelines.",
+      "aboutYou": "Cloud Solutions Architect.",
+      "expectedResult": "phone validation error",
+      "type": "negative"
+    },
+    {
+      "testCase": "Empty mandatory fields",
+      "firstName": "",
+      "lastName": "",
+      "email": "",
+      "phone": "",
+      "courseName": "",
+      "aboutCourse": "",
+      "aboutYou": "",
+      "expectedResult": "required field validation",
+      "type": "negative"
+    }
+  ]
+}

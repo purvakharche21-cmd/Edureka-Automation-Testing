@@ -1,5 +1,5 @@
 // Page Actions for All Courses page and Drop us your query form
-const AllCoursesPage = require('../PageObject/AllCoursesPage');
+const AllCoursesPage = require('../pageobject/AllCoursesPage');
 
 class AllCoursesActions {
   constructor(page) {

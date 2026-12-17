@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { resolveBrowserName } = require('./utils/browserUtils');
+const { resolveBrowserName } = require('./BDD/utils/browserUtils');
 
 const browserName = resolveBrowserName(process.env.BROWSER || 'chromium');
 const reportDirectory = path.resolve(__dirname, 'reports', browserName);
@@ -9,9 +9,9 @@ fs.mkdirSync(reportDirectory, { recursive: true });
 
 const common = {
   require: [
-    'utils/world.js',
-    'BDD/Hooks/hooks.js',
-    'BDD/StepDefinitions/**/*.js'
+    'BDD/support/world.js',
+    'BDD/support/hooks.js',
+    'BDD/step_definitions/**/*.js'
   ],
   formatOptions: {
     snippetInterface: 'async-await'

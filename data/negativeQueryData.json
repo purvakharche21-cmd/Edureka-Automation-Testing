@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "query": "na",
+      "phone": "00000000000",
+      "email": "aniketw@gmail.com",
+      "expectedError": "Please enter a valid mobile number."
+    },
+    {
+      "query": "course details",
+      "phone": "123456789",
+      "email": "qa.automation@gmail.com",
+      "expectedError": "Please enter a valid mobile number."
+    },
+    {
+      "query": "need course information",
+      "phone": "98765432101",
+      "email": "test.user@gmail.com",
+      "expectedError": "Please enter a valid mobile number."
+    }
+  ]
+}

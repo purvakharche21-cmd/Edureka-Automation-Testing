@@ -1,8 +1,8 @@
 // Standalone Playwright POM script covering the same 5 test cases from TS_23
 const { test, expect } = require('@playwright/test');
-const HomeActions = require('../PageAction/HomeActions');
-const AllCoursesActions = require('../PageAction/AllCoursesActions');
-const NavigationTargetActions = require('../PageAction/NavigationTargetActions');
+const HomeActions = require('../pageaction/HomeActions');
+const AllCoursesActions = require('../pageaction/AllCoursesActions');
+const NavigationTargetActions = require('../pageaction/NavigationTargetActions');
 const testData = require('./testData');
 
 test.describe('TS_23: Verify header navigation menus work correctly', () => {
