@@ -24,7 +24,7 @@ const myProfileCommon = {
 const myProfileFeatureFiles = [
   'BDD/features/MyProfile/UserDetails.feature',
   'BDD/features/MyProfile/LearningGoals.feature',
-  'BDD/features/StudyPlan.feature',
+  'BDD/features/MyProfile/StudyPlan.feature',
   'BDD/features/MyProfile/CareerInterests.feature',
   'BDD/features/MyProfile/ProfessionalDetails.feature',
   'BDD/features/MyProfile/OtherDetails.feature',
@@ -199,7 +199,7 @@ function createContactUsProfile({ paths, tags, reportName }) {
 module.exports = {
   // Default runs single StudyPlan scenario from config file (no terminal flags needed)
   default: createProfile({
-    paths: ['BDD/features/StudyPlan.feature'],
+    paths: ['BDD/features/MyProfile/StudyPlan.feature'],
     tags: '@studyplan-crossbrowser',
     browser: 'chrome',
     reportName: 'studyplan-default',
@@ -230,7 +230,7 @@ module.exports = {
     reportName: 'learninggoals',
   }),
   studyplan: createProfile({
-    paths: ['BDD/features/StudyPlan.feature'],
+    paths: ['BDD/features/MyProfile/StudyPlan.feature'],
     reportName: 'studyplan',
   }),
   careerinterests: createProfile({
@@ -304,19 +304,19 @@ module.exports = {
 
   // Cross-browser profiles for StudyPlan scenario
   studyplan_chrome: createProfile({
-    paths: ['BDD/features/StudyPlan.feature'],
+    paths: ['BDD/features/MyProfile/StudyPlan.feature'],
     tags: '@studyplan-crossbrowser',
     browser: 'chrome',
     reportName: 'studyplan-chrome',
   }),
   studyplan_edge: createProfile({
-    paths: ['BDD/features/StudyPlan.feature'],
+    paths: ['BDD/features/MyProfile/StudyPlan.feature'],
     tags: '@studyplan-crossbrowser',
     browser: 'edge',
     reportName: 'studyplan-edge',
   }),
   studyplan_webkit: createProfile({
-    paths: ['BDD/features/StudyPlan.feature'],
+    paths: ['BDD/features/MyProfile/StudyPlan.feature'],
     tags: '@studyplan-crossbrowser',
     browser: 'webkit',
     reportName: 'studyplan-webkit',

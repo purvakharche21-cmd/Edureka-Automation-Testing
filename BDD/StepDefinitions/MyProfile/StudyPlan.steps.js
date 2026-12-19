@@ -176,7 +176,7 @@ async function executeMultiDayDatasets(spAction, datasets, captureStepFn) {
 When(
   'user saves multi-day study schedules from JavaScript provider {string}',
   async function (providerFileName) {
-    const providerPath = path.resolve(__dirname, '../../tests/TestData', providerFileName);
+    const providerPath = path.resolve(__dirname, '../../../tests/TestData', providerFileName);
     const { getValidStudyPlanDatasets } = require(providerPath);
     const datasets = getValidStudyPlanDatasets();
     this.jsProviderResults = await executeMultiDayDatasets(this.spAction, datasets, this.captureStepEvidence);
