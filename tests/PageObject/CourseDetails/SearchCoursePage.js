@@ -55,8 +55,8 @@ class SearchCoursePage {
       this.noResultsContainer.getByText(/or,\s*share it with a course counsellor/i)
     ];
 
-    // "Drop us your query" form
-    this.dropQueryForm = this.page.locator('form:has(#duqFormTextarea)');
+    // "Drop us your query" form (scoped to the search overlay modal, not the homepage floating widget)
+    this.dropQueryForm = this.page.locator('div[role="dialog"].modal.show form:has(#duqFormTextarea)');
 
     this.dropQueryHeadingCandidates = [
       this.page.locator('.searchfilterdata_title__3WUh5:has-text("Drop us your query")'),
@@ -64,19 +64,19 @@ class SearchCoursePage {
     ];
 
     this.queryTextareaCandidates = [
-      this.page.locator('#duqFormTextarea'),
+      this.dropQueryForm.locator('#duqFormTextarea'),
       this.dropQueryForm.locator('textarea[name="query"]'),
       this.dropQueryForm.getByPlaceholder(/type your query here/i)
     ];
 
     this.mobileInputCandidates = [
-      this.page.locator('#duqFormPhoneNumber'),
+      this.dropQueryForm.locator('#duqFormPhoneNumber'),
       this.dropQueryForm.locator('input[name="phone"]'),
       this.dropQueryForm.getByPlaceholder(/enter phone number/i)
     ];
 
     this.emailInputCandidates = [
-      this.page.locator('#duqFormEmail-noSearchDUQ'),
+      this.dropQueryForm.locator('#duqFormEmail-noSearchDUQ'),
       this.dropQueryForm.locator('input[name="email"]'),
       this.dropQueryForm.getByPlaceholder(/enter your email/i)
     ];

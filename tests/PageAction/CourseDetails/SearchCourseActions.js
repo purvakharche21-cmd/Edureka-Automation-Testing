@@ -293,14 +293,6 @@ class SearchCourseActions extends BasePage {
 
     this.page.on('response', responseListener);
     try {
-      const searchOverlay = this.page
-        .locator('div[role="dialog"].modal.show:has([class*="searchelasticoverlay_modalsearch_body"])')
-        .first();
-      if (await searchOverlay.isVisible().catch(() => false)) {
-        await this.page.keyboard.press('Escape').catch(() => {});
-        await searchOverlay.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
-      }
-
       await this.clickFirstVisible(
         this.searchPage.sendToCounsellorBtnCandidates,
         'Send to Course Counsellor Button'
