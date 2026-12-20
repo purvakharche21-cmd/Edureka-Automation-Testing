@@ -22,6 +22,7 @@ Given('user opens Study Plan page from My Profile', async function () {
 // 2. STATIC UI, ROW MANAGEMENT & DROPDOWN STEPS
 // ==================================================
 
+// [Prof_M3_S8_TC01] Static UI: Study Plan controls visibility
 Then(
   'Study Plan heading, Day, From, To dropdowns, Add another day, Back, and Save and Continue controls should be visible',
   async function () {
@@ -29,6 +30,7 @@ Then(
   }
 );
 
+// [Prof_M3_S8_TC03] & [Prof_M3_S8_TC05] Static: Add and delete study-day rows
 When('user notes the current number of study-day rows', async function () {
   this.initialRowCount = await this.spAction.getStudyDayRows();
 });
@@ -115,6 +117,7 @@ Then(
 // 3. PARAMETERIZED & NAVIGATION STEPS
 // ==================================================
 
+// [Prof_M3_S8_TC07] & [Prof_M3_S8_TC08] Parameterized / Static: Set single-row schedule & navigation
 When(
   'user sets study schedule for {string} from {string} to {string}',
   async function (day, fromTime, toTime) {
@@ -124,6 +127,7 @@ When(
   }
 );
 
+// [Prof_M3_S8_TC06] Static: Click Back button to navigate to Step 2 Learning Goals
 When('user clicks Back on Study Plan', async function () {
   await this.spAction.clickBack();
 });
@@ -136,6 +140,7 @@ Then('user should navigate back to Step 2 Learning Goals', async function () {
   await this.spAction.verifyNavigationToStep2();
 });
 
+// [Prof_M3_S8_TC02] Positive Parameterized: Save and verify return to Personalize My Profile
 Then('Study Plan should save and return to Personalize My Profile page', async function () {
   await this.spAction.verifySavedAndReturnedToPersonalize(this.expectedStudyDays);
 });
@@ -190,6 +195,7 @@ Then('all multi-day datasets should save and return to Personalize My Profile pa
   }
 });
 
+// [Prof_M3_S8_TC04] Data-Driven (JSON): Save schedules from JSON
 When('user saves study schedules from JSON file {string}', async function (fileName) {
   const jsonData = DataReader.readJsonData(fileName);
   const schedules = Array.isArray(jsonData) ? jsonData : jsonData.validSchedules || [];
@@ -203,6 +209,7 @@ Then('all Study Plan JSON schedules should save and return to Personalize My Pro
   }
 });
 
+// [Prof_M3_S8_TC04_DT] Data-Driven (DataTable): Save multi-day schedules from Gherkin table
 When('user saves multi-day study schedules using table data', async function (dataTable) {
   const rows = dataTable.hashes();
   const datasets = rows.map((row, idx) => {
@@ -225,6 +232,7 @@ Then('all DataTable Study Plan schedules should save and display on Personalize 
   }
 });
 
+// [Prof_M3_S8_TC09] Negative Data-Driven (Excel): Invalid intervals from Excel sheet
 When(
   'user tests invalid study schedules from Excel file {string} and sheet {string}',
   async function (filePath, sheetName) {
@@ -260,6 +268,7 @@ Then('day-wise interval error should appear for every Study Plan Excel row', asy
 // 5. NEGATIVE VALIDATION STEPS
 // ==================================================
 
+// [Prof_M3_S8_TC07] & [Prof_M3_S8_TC08] Negative Static / Parameterized Assertions
 Then('study plan error {string} should appear', async function (expectedMessage) {
   await this.spAction.verifyStudyPlanError(expectedMessage);
 });

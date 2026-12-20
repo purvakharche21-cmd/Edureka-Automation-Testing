@@ -18,7 +18,7 @@ Given('user opens the Edureka AWS eBook page', async function () {
 
 Then('the eBook heading should be visible', async function () {
     await expect(this.ebookAction.pageTitle).toBeVisible();
-    await expect(this.ebookAction.pageTitle).toContainText('AWS');
+    await expect(this.ebookAction.pageTitle).toContainText('SWA');
 });
 
 Then('the author name should be visible', async function () {

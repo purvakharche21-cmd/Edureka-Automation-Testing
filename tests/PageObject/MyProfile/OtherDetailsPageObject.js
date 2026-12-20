@@ -1,7 +1,6 @@
 /**
  * OtherDetailsPageObject.js
- * Stores Playwright locators for Edureka Career Services > Other Details (Education & Certifications) page.
- * Uses multiple Playwright locator strategies (ID, CSS class, Placeholder, Role, Text, XPath).
+ * Stores Chrome-DevTools-compatible ID, CSS, and XPath locators for Edureka Career Services > Other Details page.
  */
 class OtherDetailsPageObject {
   constructor(page) {
@@ -13,13 +12,19 @@ class OtherDetailsPageObject {
     // 2. CSS Class Locator: Other Details tab inside Onboarding wizard
     this.otherDetailsTab = page.locator('li.other-details-tab a').first();
 
-    // 3. Role & Class Locators: Add Degree, Add Certification, PREVIOUS, and SAVE/FINISH buttons
-    this.addDegreeBtn = page.getByRole('button', { name: /add another degree/i });
-    this.addCertificationBtn = page.getByRole('button', { name: /add another certification/i });
+    // 3. XPath & CSS Class Locators: Add Degree, Add Certification, PREVIOUS, and SAVE/FINISH buttons
+    this.addDegreeBtn = page
+      .locator('//button[contains(translate(normalize-space(),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"add another degree")]')
+      .first();
+    this.addCertificationBtn = page
+      .locator('//button[contains(translate(normalize-space(),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"add another certification")]')
+      .first();
     this.previousBtn = page.locator('button.onboarding-primary-button.previous').first();
-    this.saveOrFinishBtn = page.getByRole('button', { name: /^(save|finish)$/i }).first();
+    this.saveOrFinishBtn = page
+      .locator('//button[translate(normalize-space(),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="save" or translate(normalize-space(),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="finish"]')
+      .first();
 
-    // 4. ID, Section & Indexed Locators inside Degree and Certification cards
+    // 4. ID, Class & XPath Locators inside Degree and Certification cards
     this.degreeInputs = page.locator('#degree-name');
     this.instituteInputs = page.locator('#company-name');
     this.degreeInput = this.degreeInputs.first();
@@ -27,11 +32,11 @@ class OtherDetailsPageObject {
     this.dateSelects = page.locator('select:visible');
     this.closeCardButtons = page.locator('button.close-button');
 
-    // Education & Certification section containers
+    // Education & Certification section containers (XPath)
     this.educationSection = page
-      .locator('xpath=//div[.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add another degree")] and not(.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add another certification")])]').last();
+      .locator('//div[.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add another degree")] and not(.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add another certification")])]').last();
     this.certificationSection = page
-      .locator('xpath=//div[.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add another certification")] and not(.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add another degree")])]').last();
+      .locator('//div[.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add another certification")] and not(.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add another degree")])]').last();
 
     // 5. XPath Locator: Highest educational qualification radio labels
     this.highestQualRadioLabels = page.locator(
@@ -53,9 +58,11 @@ class OtherDetailsPageObject {
     return this.highestQualRadioLabels.nth(index);
   }
 
-  // 6. Text Locator: Dynamic validation message locator
+  // 6. XPath Text Locator: Dynamic validation message locator
   getErrorMessage(message) {
-    return this.page.getByText(message).first();
+    return this.page
+      .locator(`//*[contains(normalize-space(),"${message}") and not(*[contains(normalize-space(),"${message}")])]`)
+      .first();
   }
 }
 

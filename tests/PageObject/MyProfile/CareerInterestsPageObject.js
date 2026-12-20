@@ -1,7 +1,6 @@
 /**
  * CareerInterestsPageObject.js
- * Stores Playwright locators for Edureka Career Services > Career Interests page.
- * Uses multiple Playwright locator strategies (ID, CSS class, Attribute/Name, Placeholder, Role, Text, XPath).
+ * Stores Chrome-DevTools-compatible ID, CSS, Name, and XPath locators for Edureka Career Services > Career Interests page.
  */
 class CareerInterestsPageObject {
   constructor(page) {
@@ -26,14 +25,20 @@ class CareerInterestsPageObject {
     this.relocateYesLabel = page.locator('//label[contains(@class,"radio-inline") and normalize-space()="Yes"]').first();
     this.relocateNoLabel = page.locator('//label[contains(@class,"radio-inline") and normalize-space()="No"]').first();
 
-    // 6. Role Locators: Previous and NEXT navigation buttons
-    this.previousBtn = page.getByRole('button', { name: /^previous$/i });
-    this.nextBtn = page.getByRole('button', { name: /^next$/i });
+    // 6. XPath Locators: Previous and NEXT navigation buttons
+    this.previousBtn = page
+      .locator('//button[translate(normalize-space(),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="previous"]')
+      .first();
+    this.nextBtn = page
+      .locator('//button[translate(normalize-space(),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="next"]')
+      .first();
   }
 
-  // 7. Text Locator: Dynamic validation message locator
+  // 7. XPath Text Locator: Dynamic validation message locator
   getErrorMessage(message) {
-    return this.page.getByText(message).first();
+    return this.page
+      .locator(`//*[contains(normalize-space(),"${message}") and not(*[contains(normalize-space(),"${message}")])]`)
+      .first();
   }
 }
 

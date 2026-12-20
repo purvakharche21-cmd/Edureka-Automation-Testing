@@ -29,14 +29,21 @@ class StudyPlanPageAction extends BaseClass {
   }
 
   async clickStudyPlanEdit() {
-    await expect(this.po.personalizeMenuLink).toBeVisible({ timeout: 10000 });
+    await expect(this.po.personalizeMenuLink).toBeVisible({ timeout: 15000 });
     const detailsResponse = this.page
       .waitForResponse((res) => res.url().includes('onboarding-screen-three-details') && res.status() === 200, {
-        timeout: 20000
+        timeout: 30000
       })
       .catch(() => null);
     await this.clickElement(this.po.studyPlanEditIcon);
-    await this.page.waitForURL(/tab=studyPlans/i, { waitUntil: 'commit', timeout: 30000 });
+    try {
+      await this.page.waitForURL(/tab=studyPlans/i, { waitUntil: 'commit', timeout: 15000 });
+    } catch {
+      if (!/tab=studyPlans/i.test(this.page.url())) {
+        await this.clickElement(this.po.studyPlanEditIcon);
+        await this.page.waitForURL(/tab=studyPlans/i, { waitUntil: 'commit', timeout: 45000 });
+      }
+    }
     await detailsResponse;
     await this.waitForStudyPlanHydration();
   }

@@ -17,6 +17,7 @@ Given('user opens Professional Details form from Career Services page', async fu
 // 2. STATIC UI TESTING
 // ==================================================
 
+// [Prof_M3_S10A_TC01] Static UI: Professional Details fields & Next button visibility
 Then('all Professional Details fields and Next button should be visible', async function () {
   await expect(this.pdAction.po.companyNameInput).toBeVisible();
   await expect(this.pdAction.po.jobLevelSelect).toBeVisible();
@@ -31,6 +32,7 @@ Then('all Professional Details fields and Next button should be visible', async 
 // 3. PARAMETERIZED POSITIVE TESTING + RETENTION
 // ==================================================
 
+// [Prof_M3_S10A_TC04] Parameterized Positive: Valid Company, Job Level, Industry & Skills retention
 When(
   'user fills Professional Details with company {string}, job level {string}, industry {string}, and skills {string}',
   async function (company, jobLevel, industry, skills) {
@@ -57,6 +59,7 @@ Then(
 // 4. DATA-DRIVEN #1 - EXCEL (.xlsx): Company, Job Level & Industry
 // ==================================================
 
+// [Prof_M3_S10A_TC03] Data-Driven (Excel): Company, Job Level & Industry combinations
 When(
   'user fills and saves Professional Details from Excel file {string} and sheet {string}',
   async function (filePath, sheetName) {
@@ -90,6 +93,7 @@ Then('all Excel Professional Details rows should save and persist on Professiona
 // 5. DATA-DRIVEN #2 - JSON (.json): Valid LinkedIn Profile URLs
 // ==================================================
 
+// [Prof_M3_S10A_TC05] Data-Driven (JSON): Valid LinkedIn Profile URLs
 When('user saves valid LinkedIn Profile URLs from JSON file {string}', async function (fileName) {
   const jsonRows = DataReader.readJsonData(fileName);
   this.pdLinkedinResults = [];
@@ -124,6 +128,7 @@ Then('all JSON LinkedIn Profile URLs should save and persist on Professional Det
 // 6. DATA-DRIVEN #3 - CUCUMBER DATATABLE: Valid Resume Formats
 // ==================================================
 
+// [Prof_M3_S10A_TC06] Data-Driven (DataTable): Upload valid Resume formats (PDF, DOC, DOCX)
 When('user uploads valid Resume formats and saves Professional Details using table data', async function (dataTable) {
   const tableRows = dataTable.hashes();
   this.pdResumeUrls = [];
@@ -163,10 +168,12 @@ Then('all valid Resume formats should upload without format error and move to Ca
 // 7. NEGATIVE VALIDATION & BUT STEPS
 // ==================================================
 
+// [Prof_M3_S10A_TC10] Negative Static: Mandatory Skills blank error
 When('user leaves the mandatory Skills field blank', async function () {
   await this.pdAction.clearSkillsField();
 });
 
+// [Prof_M3_S10A_TC07] Negative Known Defect (DEF_Prof_M3_01): Whitespace in Skills field
 When('user enters whitespace {string} in mandatory Skills field', async function (blankSpaces) {
   // Known Defect (DEF_Prof_M3_01): Edureka should trim whitespace and show validation instead of accepting blank spaces
   await this.pdAction.fillText(this.pdAction.po.skillsInput, blankSpaces);
@@ -182,6 +189,7 @@ But('user should stay on Professional Details page', async function () {
   expect(this.page.url().toLowerCase()).toContain('professionaldetails');
 });
 
+// [Prof_M3_S10A_TC08] Negative Parameterized: Unsupported resume file format error
 When('user uploads unsupported resume file {string}', async function (fileName) {
   await this.pdAction.uploadResumeFile(fileName);
 });

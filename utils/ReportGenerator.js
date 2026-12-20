@@ -66,29 +66,17 @@ function statusBadgeHtml(status) {
 }
 
 /**
- * Copies evidence file into reports/screenshots/... or reports/videos/...
- * so <img src="screenshots/..."> and <video src="videos/..."> work directly inside reports/.
+ * Maps evidence files directly to root screenshots/ and recordings/ paths relative to reports/
+ * so reports never duplicate media folders inside reports/.
  */
-function stageEvidenceAsset(projectRoot, reportsDir, sourceAbsPath, type) {
+function stageEvidenceAsset(projectRoot, reportsDir, sourceAbsPath) {
   if (!sourceAbsPath || !fs.existsSync(sourceAbsPath)) return null;
 
-  const rootSubDir = type === 'screenshot' ? 'screenshots' : 'recordings';
-  const reportSubDir = type === 'screenshot' ? 'screenshots' : 'videos';
-  const sourceRoot = path.join(projectRoot, rootSubDir);
-
-  let relUnderRoot = path.relative(sourceRoot, sourceAbsPath);
-  if (!relUnderRoot || relUnderRoot.startsWith('..') || path.isAbsolute(relUnderRoot)) {
-    relUnderRoot = path.basename(sourceAbsPath);
-  }
-
-  const destAbsPath = path.join(reportsDir, reportSubDir, relUnderRoot);
-  fs.mkdirSync(path.dirname(destAbsPath), { recursive: true });
-  fs.copyFileSync(sourceAbsPath, destAbsPath);
-
+  const relFromReports = toPosix(path.relative(reportsDir, sourceAbsPath));
   return {
-    reportRelPath: toPosix(path.join(reportSubDir, relUnderRoot)),
+    reportRelPath: relFromReports,
     projectRelPath: toPosix(path.relative(projectRoot, sourceAbsPath)),
-    rootFromReportsRelPath: toPosix(path.relative(reportsDir, sourceAbsPath)),
+    rootFromReportsRelPath: relFromReports,
     fileName: path.basename(sourceAbsPath),
   };
 }
@@ -499,19 +487,19 @@ class ReportGenerator {
   <title>${escapeHtml(def.title)} - Edureka My Profile BDD</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #111c33;
-      --card: #16223d;
-      --border: #263659;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --pass: #10b981;
-      --pass-bg: rgba(16, 185, 129, 0.14);
-      --fail: #ef4444;
-      --fail-bg: rgba(239, 68, 68, 0.14);
-      --skip: #f59e0b;
-      --skip-bg: rgba(245, 158, 11, 0.14);
-      --accent: #38bdf8;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --pass: #059669;
+      --pass-bg: #ecfdf5;
+      --fail: #dc2626;
+      --fail-bg: #fef2f2;
+      --skip: #d97706;
+      --skip-bg: #fffbeb;
+      --accent: #0284c7;
     }
     * { box-sizing: border-box; }
     body {
@@ -524,13 +512,14 @@ class ReportGenerator {
     }
     .container { max-width: 1360px; margin: 0 auto; }
     .header {
-      background: linear-gradient(135deg, #162447, #111c33);
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 22px 24px;
       margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
-    .header h1 { margin: 0 0 6px; font-size: 24px; color: #f8fafc; }
+    .header h1 { margin: 0 0 6px; font-size: 24px; color: #0f172a; }
     .meta-row { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 16px; }
     .nav-bar {
       display: flex;
@@ -548,8 +537,8 @@ class ReportGenerator {
       font-size: 12px;
       transition: all 0.15s ease;
     }
-    .nav-pill:hover { border-color: var(--accent); color: #fff; }
-    .nav-pill.active { background: var(--accent); color: #082f49; font-weight: 600; border-color: var(--accent); }
+    .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-pill.active { background: var(--accent); color: #ffffff; font-weight: 600; border-color: var(--accent); }
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -561,9 +550,10 @@ class ReportGenerator {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .stat-value { font-size: 24px; font-weight: 700; margin-top: 4px; color: #0f172a; }
     .text-pass { color: var(--pass); }
     .text-fail { color: var(--fail); }
     .text-accent { color: var(--accent); }
@@ -573,9 +563,10 @@ class ReportGenerator {
       border-radius: 12px;
       padding: 18px 20px;
       margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .card-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .card-title h2, .card-title h3 { margin: 0; font-size: 17px; color: #f8fafc; }
+    .card-title h2, .card-title h3 { margin: 0; font-size: 17px; color: #0f172a; }
     .badge {
       display: inline-block;
       padding: 3px 10px;
@@ -583,14 +574,14 @@ class ReportGenerator {
       font-size: 12px;
       font-weight: 600;
     }
-    .badge-pass { background: var(--pass-bg); color: var(--pass); border: 1px solid rgba(16,185,129,0.4); }
-    .badge-fail { background: var(--fail-bg); color: var(--fail); border: 1px solid rgba(239,68,68,0.4); }
-    .badge-skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(245,158,11,0.4); }
+    .badge-pass { background: var(--pass-bg); color: #047857; border: 1px solid rgba(5,150,105,0.35); }
+    .badge-fail { background: var(--fail-bg); color: #b91c1c; border: 1px solid rgba(220,38,38,0.35); }
+    .badge-skip { background: var(--skip-bg); color: #b45309; border: 1px solid rgba(217,119,6,0.35); }
     .tag {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
       padding: 2px 8px;
       border-radius: 6px;
       font-size: 11px;
@@ -603,16 +594,17 @@ class ReportGenerator {
       text-align: left;
       vertical-align: top;
     }
-    th { background: #0f1b33; color: #cbd5e1; font-weight: 600; }
-    tr:nth-child(even) td { background: rgba(15, 23, 42, 0.35); }
+    th { background: #f1f5f9; color: #1e293b; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
     code, pre {
       font-family: Consolas, 'Courier New', monospace;
-      background: #0b1222;
+      background: #f1f5f9;
+      color: #0f172a;
       border: 1px solid var(--border);
       border-radius: 6px;
     }
     code { padding: 1px 5px; font-size: 12px; }
-    pre { padding: 12px; overflow-x: auto; font-size: 12px; color: #fca5a5; white-space: pre-wrap; }
+    pre { padding: 12px; overflow-x: auto; font-size: 12px; background: #fef2f2; border-color: #fecaca; color: #991b1b; white-space: pre-wrap; }
     .diag-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -620,7 +612,7 @@ class ReportGenerator {
       margin: 12px 0;
     }
     .diag-box {
-      background: #0f1b33;
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
@@ -633,7 +625,7 @@ class ReportGenerator {
       margin-top: 12px;
     }
     .media-item {
-      background: #0b1222;
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px;
@@ -643,7 +635,8 @@ class ReportGenerator {
       max-height: 280px;
       object-fit: contain;
       border-radius: 6px;
-      background: #000;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       display: block;
     }
     .media-caption { font-size: 11px; color: var(--muted); margin-top: 6px; word-break: break-all; }
@@ -655,10 +648,10 @@ class ReportGenerator {
       border: 1px dashed var(--border);
       border-radius: 12px;
     }
-    .kw { color: #38bdf8; font-weight: 700; }
-    .bdd-step { padding: 6px 10px; border-left: 3px solid var(--border); margin: 4px 0; background: rgba(15,23,42,0.45); border-radius: 0 6px 6px 0; }
+    .kw { color: var(--accent); font-weight: 700; }
+    .bdd-step { padding: 6px 10px; border-left: 3px solid var(--border); margin: 4px 0; background: #f8fafc; border-radius: 0 6px 6px 0; }
     .bdd-step.step-pass { border-left-color: var(--pass); }
-    .bdd-step.step-fail { border-left-color: var(--fail); background: rgba(239,68,68,0.08); }
+    .bdd-step.step-fail { border-left-color: var(--fail); background: #fef2f2; }
   </style>
 </head>
 <body>
@@ -671,7 +664,7 @@ class ReportGenerator {
         <span><strong>Generated:</strong> ${escapeHtml(summary.generatedAt)}</span>
         <span><strong>Browsers:</strong> ${escapeHtml(summary.browsers.join(', ') || 'N/A')}</span>
         <span><strong>Showing:</strong> ${filteredCount} of ${summary.total} scenario(s)</span>
-        <span><strong>Markdown:</strong> <a style="color:#38bdf8" href="${def.fileBase}.md">${def.fileBase}.md</a></span>
+        <span><strong>Markdown:</strong> <a style="color:#0284c7" href="${def.fileBase}.md">${def.fileBase}.md</a></span>
       </div>
     </div>
     <div class="nav-bar">

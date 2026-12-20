@@ -17,6 +17,7 @@ Given('user opens Career Interests form from Career Services page', async functi
 // 2. STATIC UI & NAVIGATION TESTING
 // ==================================================
 
+// [Prof_M3_S10B_TC01] Static UI: Career Interests fields and buttons visibility
 Then('all Career Interests fields and navigation buttons should be visible', async function () {
   await expect(this.ciAction.po.interestedJobSelect).toBeVisible();
   await expect(this.ciAction.po.employmentTypeSelect).toBeVisible();
@@ -28,6 +29,7 @@ Then('all Career Interests fields and navigation buttons should be visible', asy
   await expect(this.ciAction.po.nextBtn).toBeVisible();
 });
 
+// [Prof_M3_S10B_TC07] Static: Click Previous button to return to Professional Details
 When('user clicks Previous button on Career Interests page', async function () {
   await this.ciAction.clickPrevious();
 });
@@ -40,6 +42,7 @@ Then('user should go back to Professional Details page', async function () {
 // 3. PARAMETERIZED POSITIVE TESTING + RETENTION
 // ==================================================
 
+// [Prof_M3_S10B_TC03] & [Prof_M3_S10B_TC04] Parameterized Positive: Fill Career Interests & check retention
 When(
   'user fills Career Interests with job {string}, employment {string}, city {string}, CTC {string}, and relocate {string}',
   async function (jobType, employmentType, city, ctc, relocate) {
@@ -66,6 +69,7 @@ Then(
 // 4. DATA-DRIVEN #1 - EXCEL (.xlsx): Job Type, Employment & Location Combinations
 // ==================================================
 
+// [Prof_M3_S10B_TC06] Data-Driven (Excel): Career Interests Excel sheets
 When(
   'user fills and saves Career Interests from Excel file {string} and sheet {string}',
   async function (filePath, sheetName) {
@@ -104,6 +108,7 @@ Then('all Excel Career Interests rows should save and move to Other Details page
 // 5. DATA-DRIVEN #2 - JSON (.json): CTC Ranges & Relocate Yes/No Dependency
 // ==================================================
 
+// [Prof_M3_S10B_TC05] Data-Driven (JSON): CTC & Relocate Yes/No Preferred City dependency
 When('user tests CTC and Relocation Yes\\/No dependency from JSON file {string}', async function (fileName) {
   const jsonRows = DataReader.readJsonData(fileName);
   this.ciRelocateVerified = false;
@@ -161,6 +166,7 @@ Then(
 // 6. DATA-DRIVEN #3 - CUCUMBER DATATABLE: Cities & Employment Types Persistence
 // ==================================================
 
+// [Prof_M3_S10B_TC04_DT] Data-Driven (DataTable): Cities & Employment Types table
 When('user fills and saves Career Interests cities using table data', async function (dataTable) {
   const tableRows = dataTable.hashes();
   this.ciTableCities = [];
@@ -195,6 +201,7 @@ Then('all DataTable Career Interests cities should persist on Career Interests t
 // 7. NEGATIVE VALIDATION & BUT STEPS (TC08, TC09, TC10 SEPARATE)
 // ==================================================
 
+// [Prof_M3_S10B_TC08] Negative Static: Blank Current City error
 When('user leaves the current city field blank', async function () {
   await this.ciAction.clearCityField();
 });
@@ -204,6 +211,7 @@ Then('city error message {string} should appear', async function (expectedMessag
   await expect(errLocator).toBeVisible({ timeout: 10000 });
 });
 
+// [Prof_M3_S10B_TC05_Neg] Negative Parameterized: Relocate Yes without Preferred City
 When(
   'user fills Career Interests with job {string}, employment {string}, city {string}, CTC {string}, relocate {string}, and preferred city {string}',
   async function (jobType, employmentType, city, ctc, relocate, preferredCity) {
@@ -221,6 +229,7 @@ Then('NEXT button should be disabled or block navigation on Career Interests pag
   expect(this.page.url().toLowerCase()).toContain('careerinterests');
 });
 
+// [Prof_M3_S10B_TC09] Negative Known Defect: Reject numeric/special-character Current City
 When('user enters invalid current city {string}', async function (invalidCity) {
   await this.ciAction.enterCurrentCity(invalidCity);
 });
@@ -229,6 +238,7 @@ Then('invalid current city should not advance to Other Details page', async func
   expect(this.page.url().toLowerCase()).toContain('careerinterests');
 });
 
+// [Prof_M3_S10B_TC10] Negative Known Defect: Reject whitespace-only Current City
 When('user enters whitespace-only current city {string}', async function (whitespaceCity) {
   await this.ciAction.enterCurrentCity(whitespaceCity);
 });

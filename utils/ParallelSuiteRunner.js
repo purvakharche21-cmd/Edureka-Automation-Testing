@@ -1,6 +1,7 @@
 const path = require('path');
 const { spawn } = require('child_process');
 const EvidenceManager = require('./EvidenceManager');
+const ExtentReport = require('./ExtentReport');
 
 /**
  * ParallelSuiteRunner.js
@@ -141,6 +142,20 @@ if (isTddMode) {
 
   const sharedRun = EvidenceManager.ensureSharedRunContext(path.join(projectRoot, '.evidence-temp'));
   Promise.all(requestedSuites.map((suite) => runSuite(suite, sharedRun))).then((results) => {
+    try {
+      const history = new ExtentReport(projectRoot).rebuildAllReports();
+      console.log(`\n[ExtentReport] Generated 4 reports per module folder + combined root reports (${history.length} total record(s)).`);
+      console.log('  Combined Root Reports:');
+      console.log('    - reports/combined-cucumber-report.html');
+      console.log('    - reports/combined-cucumber-report.json');
+      console.log('    - reports/extent-report.html');
+      console.log('    - reports/custom-failed-report.html  (Failed-ONLY)');
+      console.log('  Per-Module Folders (4 reports each):');
+      console.log('    - reports/ContactUs/, reports/CourseDetails/, reports/HomePage/, reports/MyProfile/, reports/Resources/');
+    } catch (err) {
+      console.warn(`[ExtentReport] Rebuild warning: ${err.message}`);
+    }
+
     console.log('\n=== Parallel Team Suite Summary ===');
     let anyFailed = false;
     for (const res of results) {

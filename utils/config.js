@@ -3,12 +3,14 @@ const EvidenceManager = require('./EvidenceManager');
 
 const sharedRun = EvidenceManager.ensureSharedRunContext(path.resolve(process.cwd(), '.evidence-temp'));
 
-const browserName = process.env.BROWSER || 'chromium';
+const rawBrowser = String(process.env.BROWSER || 'chromium').toLowerCase().trim();
+const browserAliases = { chrome: 'chromium', edge: 'chromium', msedge: 'chromium', safari: 'webkit' };
+const browserName = browserAliases[rawBrowser] || rawBrowser;
 const supportedBrowsers = ['chromium', 'firefox', 'webkit'];
 
 if (!supportedBrowsers.includes(browserName)) {
   throw new Error(
-    `Unsupported BROWSER "${browserName}". Choose one of: ${supportedBrowsers.join(', ')}`
+    `Unsupported BROWSER "${rawBrowser}". Choose one of: ${supportedBrowsers.join(', ')}`
   );
 }
 

@@ -200,7 +200,7 @@ module.exports = {
   // Default runs single StudyPlan scenario from config file (no terminal flags needed)
   default: createProfile({
     paths: ['BDD/features/MyProfile/StudyPlan.feature'],
-    tags: '@studyplan-crossbrowser',
+    tags: '@Prof_M3_S8_TC08',
     browser: 'chrome',
     reportName: 'studyplan-default',
   }),
@@ -302,22 +302,22 @@ module.exports = {
     reportName: 'known-defects',
   }),
 
-  // Cross-browser profiles for StudyPlan scenario
+  // Cross-browser profiles for StudyPlan scenario (by single TC ID from config)
   studyplan_chrome: createProfile({
     paths: ['BDD/features/MyProfile/StudyPlan.feature'],
-    tags: '@studyplan-crossbrowser',
+    tags: '@Prof_M3_S8_TC08',
     browser: 'chrome',
     reportName: 'studyplan-chrome',
   }),
   studyplan_edge: createProfile({
     paths: ['BDD/features/MyProfile/StudyPlan.feature'],
-    tags: '@studyplan-crossbrowser',
+    tags: '@Prof_M3_S8_TC08',
     browser: 'edge',
     reportName: 'studyplan-edge',
   }),
   studyplan_webkit: createProfile({
     paths: ['BDD/features/MyProfile/StudyPlan.feature'],
-    tags: '@studyplan-crossbrowser',
+    tags: '@Prof_M3_S8_TC08',
     browser: 'webkit',
     reportName: 'studyplan-webkit',
   }),

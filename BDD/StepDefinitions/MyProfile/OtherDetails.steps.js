@@ -19,6 +19,7 @@ Given('user opens Other Details form from Career Services page', async function 
 // 2. STATIC UI, CARD CLOSE & NAVIGATION TESTING
 // ==================================================
 
+// [Prof_M3_S10C_TC01] Static UI: Other Details action buttons visibility
 Then('Other Details buttons should be visible', async function () {
   await expect(this.odAction.po.addDegreeBtn).toBeVisible();
   await expect(this.odAction.po.addCertificationBtn).toBeVisible();
@@ -26,6 +27,7 @@ Then('Other Details buttons should be visible', async function () {
   await expect(this.odAction.po.saveOrFinishBtn).toBeVisible();
 });
 
+// [Prof_M3_S10C_TC10] Static: Add a degree card and remove it using close (X) button
 When('user adds a degree card and removes it using close button', async function () {
   await this.odAction.clearExistingCards();
   await this.odAction.clickAddAnotherDegree();
@@ -38,6 +40,7 @@ Then('degree card should be removed cleanly', async function () {
   expect(await this.odAction.po.closeCardButtons.count()).toBe(0);
 });
 
+// [Prof_M3_S10C_TC07] Static: PREVIOUS button returns to Career Interests
 When('user clicks PREVIOUS button on Other Details page', async function () {
   await this.odAction.clickPrevious();
 });
@@ -50,6 +53,7 @@ Then('user should go back to Career Interests from Other Details', async functio
 // 3. PARAMETERIZED POSITIVE TESTING + REFRESH PERSISTENCE
 // ==================================================
 
+// [Prof_M3_S10C_TC03] & [Prof_M3_S10C_TC09] Parameterized / Negative: Enter Degree, Institute & Time Period
 When(
   'user enters degree {string}, institute {string}, from {string} {string} to {string} {string}',
   async function (degree, institute, fromMonth, fromYear, toMonth, toYear) {
@@ -73,6 +77,7 @@ Then('saved Other Details degree {string} should persist after page reload', asy
 // 4. DATA-DRIVEN #1 - EXCEL (.xlsx): Multiple Degrees Added Simultaneously
 // ==================================================
 
+// [Prof_M3_S10C_TC05] Data-Driven (Excel): Add and verify multiple degrees simultaneously
 When(
   'user adds multiple degrees simultaneously from Excel file {string} and sheet {string}',
   async function (filePath, sheetName) {
@@ -94,6 +99,7 @@ Then(
 // 5. DATA-DRIVEN #2 - JSON (.json): Multiple Certifications Added Without Overwrite
 // ==================================================
 
+// [Prof_M3_S10C_TC06] Data-Driven (JSON): Add and verify multiple certifications without overwrite
 When('user adds multiple certifications from JSON file {string}', async function (fileName) {
   this.odCertRows = DataReader.readJsonData(fileName);
   await this.odAction.fillMultipleCertifications(this.odCertRows);
@@ -109,6 +115,7 @@ Then('all JSON certifications from {string} should persist without overwrite aft
 // 6. DATA-DRIVEN #3 - CUCUMBER DATATABLE: Highest Qualification Radio Toggle
 // ==================================================
 
+// [Prof_M3_S10C_TC04] Data-Driven (DataTable): Highest Qualification radio toggle
 When('user saves multiple degrees and marks highest qualification using table data', async function (dataTable) {
   this.odTableRows = dataTable.hashes();
   await this.odAction.fillMultipleDegrees(this.odTableRows);
@@ -123,11 +130,13 @@ Then('all DataTable degrees and the selected highest qualification should persis
 // 7. NEGATIVE VALIDATION & BUT STEPS
 // ==================================================
 
+// [Prof_M3_S10C_TC09] Negative Parameterized: End Date earlier than Start Date error
 Then('date validation error {string} should appear', async function (expectedMessage) {
   const errLocator = this.odAction.po.getErrorMessage(expectedMessage);
   await expect(errLocator).toBeVisible({ timeout: 10000 });
 });
 
+// [Prof_M3_S10C_TC08] Negative Known Defect (DEF_Prof_M3_01): Invalid degree/institute/duration validation
 Then(
   'Other Details should reject invalid whitespace, special characters, and 56-year duration with validation error',
   async function () {
@@ -144,6 +153,7 @@ But('user should stay on Other Details page', async function () {
 // 8. END-TO-END CAREER SERVICES PERSISTENCE WORKFLOW
 // ==================================================
 
+// [Prof_M3_E2E] Career Services End-to-End Persistence Workflow
 When(
   'user completes full Career Services E2E flow from Professional Details through Career Interests to Other Details',
   async function () {

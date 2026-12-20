@@ -18,6 +18,7 @@ Given('user opens Learning Goals page from My Profile', async function () {
 // 2. Career Goal & Buddy Nomination Steps
 // ==========================================
 
+// [Prof_M3_S7_TC01] Static UI: Check all four career goal options are visible and clickable
 Then('all four career goal options should be visible', async function () {
   await expect(this.lgAction.po.getCareerGoalLabel('Higher Salary')).toBeVisible();
   await expect(this.lgAction.po.getCareerGoalLabel('Role Change')).toBeVisible();
@@ -33,10 +34,12 @@ Then('{string} goal should be selected', async function (goalName) {
   await expect(this.lgAction.po.selectedCareerGoalItem).toContainText(goalName);
 });
 
+// [Prof_M3_S7_TC02] Parameterized: Enter reason for selected career goal
 When('user enters reason {string}', async function (reasonText) {
   await this.lgAction.enterReason(reasonText);
 });
 
+// [Prof_M3_S7_TC03], [Prof_M3_S7_TC07], [Prof_M3_S7_TC10] Parameterized / Negative: Enter Buddy details
 When('user enters buddy details {string}, {string}, and {string}', async function (name, email, mobile) {
   await this.lgAction.enterBuddyDetails(name, email, mobile);
 });
@@ -49,6 +52,7 @@ When('user clicks Save and Continue on Learning Goals', async function () {
 // 3. Dynamic Data-Driven Steps (JSON & Excel)
 // ==========================================
 
+// [Prof_M3_S7_TC04] Data-Driven (JSON): Save multiple learning goals from JSON file
 When('user fills and saves learning goals from JSON file {string}', async function (fileName) {
   const testRows = DataReader.readJsonData(fileName);
   this.jsonSaveUrls = [];
@@ -79,6 +83,7 @@ Then('all JSON records should save and redirect properly', async function () {
   }
 });
 
+// [Prof_M3_S7_TC08] Negative Data-Driven (Excel): Test invalid buddy emails from Excel sheet
 When(
   'user tests invalid buddy emails from Excel file {string} and sheet {string}',
   async function (filePath, sheetName) {
@@ -110,16 +115,19 @@ Then('error message {string} should appear for every Excel row', async function 
 // 4. Redirect & Negative Assertions (But used for every negative test case)
 // ==========================================
 
+// [Prof_M3_S7_TC02] & [Prof_M3_S7_TC03] Positive Redirect Check
 Then('user should be redirected to My Profile page', async function () {
   await this.page.waitForURL(/my-profile/i, { waitUntil: 'domcontentloaded', timeout: 30000 });
   expect(this.page.url().toLowerCase()).toContain('my-profile');
 });
 
+// [Prof_M3_S7_TC07] & [Prof_M3_S7_TC10] Negative Error Message Check
 Then('error message {string} should appear', async function (expectedMessage) {
   const errLocator = this.lgAction.po.getValidationMessage(expectedMessage);
   await expect(errLocator).toBeVisible({ timeout: 10000 });
 });
 
+// [Prof_M3_S7_TC09] Negative Known Defect (DEF_Prof_M3_02): Numeric-only reason validation
 Then('numeric-only reason should be rejected with a validation message', async function () {
   // Known Defect (DEF_Prof_M3_02): Edureka should stay on Learning Goals with a validation error instead of saving "1234567"
   await expect(this.page).toHaveURL(/learninggoals/i, { timeout: 5000 });

@@ -122,6 +122,7 @@ BeforeAll(async function () {
 });
 
 Before(async function (scenario) {
+  const beforeStartedMs = Date.now();
   const rawUri = scenario.gherkinDocument?.uri || scenario.pickle?.uri || '';
   const featureFile = rawUri
     ? path.relative(rootDir, path.resolve(rootDir, rawUri)).replace(/\\/g, '/')
@@ -164,8 +165,10 @@ Before(async function (scenario) {
     recordings: [],
     status: 'Passed',
     errorMessage: '',
+    stackTrace: '',
     failedStep: null,
   };
+  this._beforeStartedMs = beforeStartedMs;
 
   this.recordReportTestData = (source, data) => {
     if (this.reportRecord) {
@@ -246,6 +249,17 @@ Before(async function (scenario) {
     this.mandatoryValidationsPage = new MandatoryValidationsPageActions(this.page);
     this.enquirySubmissionPage = new EnquirySubmissionPageActions(this.page);
   }
+
+  if (this.reportRecord) {
+    this.reportRecord.steps.push({
+      keyword: 'Before',
+      text: `Initialize ${this.browserName} context & ${suite} module`,
+      line: '-',
+      status: 'Passed',
+      durationMs: Math.max(0, Date.now() - (this._beforeStartedMs || Date.now())),
+      errorMessage: '',
+    });
+  }
 });
 
 BeforeStep(async function ({ pickleStep }) {
@@ -276,6 +290,7 @@ AfterStep(async function (step) {
   );
   const status = EvidenceManager.identifyExecutionStatus(step.result);
   const errorMessage = step.result?.message || step.result?.exception?.message || '';
+  const stackTrace = step.result?.exception?.stack || '';
 
   const entry = {
     keyword: stepMeta.keyword || 'Step',
@@ -284,16 +299,19 @@ AfterStep(async function (step) {
     status,
     durationMs,
     errorMessage,
+    stackTrace,
   };
 
   this.reportRecord.steps.push(entry);
   if (status !== 'Passed' && !this.reportRecord.failedStep) {
     this.reportRecord.failedStep = entry;
     this.reportRecord.errorMessage = errorMessage;
+    this.reportRecord.stackTrace = stackTrace;
   }
 });
 
 After(async function (scenario) {
+  const afterStartedMs = Date.now();
   if (this.context) {
     await this.context.setOffline(false).catch(() => {});
   }
@@ -351,6 +369,18 @@ After(async function (scenario) {
       this.reportRecord.errorMessage =
         scenario.result?.message || scenario.result?.exception?.message || '';
     }
+    if (this.reportRecord.status !== 'Passed' && !this.reportRecord.stackTrace) {
+      this.reportRecord.stackTrace = scenario.result?.exception?.stack || '';
+    }
+
+    this.reportRecord.steps.push({
+      keyword: 'After',
+      text: `Finalize evidence & close ${this.browserName || activeBrowserName} context`,
+      line: '-',
+      status: this.reportRecord.status === 'Failed' && this.reportRecord.failedStep ? 'Passed' : this.reportRecord.status,
+      durationMs: Math.max(0, Date.now() - afterStartedMs),
+      errorMessage: '',
+    });
 
     const runTempDir = path.join(rootDir, '.evidence-temp', this.evidenceMeta.runId);
     fs.mkdirSync(runTempDir, { recursive: true });
@@ -391,6 +421,12 @@ AfterAll(async function () {
         }
       }
     }
+  }
+
+  try {
+    extentReport.rebuildAllReports();
+  } catch (err) {
+    console.warn(`[ExtentReport] Failed to rebuild reports in AfterAll: ${err.message}`);
   }
 
   if (sharedBrowser) {

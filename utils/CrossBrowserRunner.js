@@ -3,6 +3,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const EvidenceManager = require('./EvidenceManager');
 const ReportGenerator = require('./ReportGenerator');
+const ExtentReport = require('./ExtentReport');
 
 /**
  * CrossBrowserRunner.js
@@ -70,6 +71,7 @@ Promise.allSettled(browsers.map((browser, idx) => runForBrowser(browser, idx))).
       scenarios: mergedRecords,
       silent: false,
     });
+    new ExtentReport(projectRoot).rebuildAllReports();
     fs.rmSync(path.join(projectRoot, '.evidence-temp', sharedRun.runId), { recursive: true, force: true });
   } catch (err) {
     console.warn(`[CrossBrowser] Report merge warning: ${err.message}`);
